@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ديوان آل فستق</title>
+<style>
+:root{color-scheme:light;--bg:#eef3ec;--card:#fff;--ink:#17301f;--muted:#5b7062;--line:#8a9f8d;--leaf:#2f6b45;--onleaf:#fff;--gold:#b8892b;--f:#a8527a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a13;--card:#1b2a20;--ink:#e6f0e7;--muted:#9db3a3;--line:#56705d;--leaf:#7fc495;--onleaf:#0f2015;--gold:#d9ae55;--f:#e091b4}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101a13;--card:#1b2a20;--ink:#e6f0e7;--muted:#9db3a3;--line:#56705d;--leaf:#7fc495;--onleaf:#0f2015;--gold:#d9ae55;--f:#e091b4}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif}
+header,.bar{max-width:720px;margin:auto;padding:16px;text-align:center}
+h1{font-family:"Reem Kufi",Tahoma,sans-serif;font-size:2.4rem;margin:8px 0;color:var(--leaf)}
+input,select,button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+button{cursor:pointer}.main{background:var(--leaf);color:var(--onleaf);border-color:var(--leaf);font-weight:700}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding-top:0}
+#wrap{overflow:auto;padding:16px}
+#tree{width:max-content;min-width:100%}
+ul{display:flex;justify-content:center;list-style:none;margin:0;padding:20px 0 0;position:relative}
+#tree>ul{padding:0}
+li{display:flex;flex-direction:column;align-items:center;position:relative;padding:20px 4px 0}
+li::before,li::after{content:"";position:absolute;top:0;width:50%;height:20px;border-top:2px solid var(--line)}
+li::before{right:0}li::after{left:0;border-right:2px solid var(--line)}
+li:first-child::before,li:last-child::after{border-top:0}
+li:only-child::before{display:none}
+li ul::before{content:"";position:absolute;top:0;left:calc(50% - 2px);height:20px;border-left:2px solid var(--line)}
+#tree>ul>li{padding-top:0}#tree>ul>li::before,#tree>ul>li::after{display:none}
+.row{display:flex;flex-direction:column;align-items:center}
+.t{width:34px;padding:0;border-radius:0 0 8px 8px}.t:disabled{display:none}
+.p{padding:6px 10px;border-top:4px solid var(--leaf)!important;white-space:nowrap}
+.p.f{border-top-color:var(--f)!important}.p.hit{outline:3px solid var(--gold)}
+.p small{color:var(--muted)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(92vw,360px)}
+dialog::backdrop{background:#0008}
+dialog textarea{resize:vertical}dialog{max-height:90vh;overflow:auto}
+.p.dead{position:relative;overflow:hidden;padding-inline:18px}
+.p.dead::after{content:"";position:absolute;top:6px;left:-18px;width:56px;height:8px;background:#000;transform:rotate(-45deg);box-shadow:0 0 0 1px #fff8}
+nav a{padding:8px 24px;color:var(--ink);text-decoration:none;border-bottom:3px solid transparent}nav a.on{border-color:var(--leaf);font-weight:700}
+#res{max-width:720px;margin:auto;padding:0 16px}.res{background:var(--card);border-radius:10px;padding:12px;margin-bottom:8px}
+dialog.moving{width:min(96vw,520px);font-size:1.15rem}dialog.moving .acts button,#bk2{flex:1;padding:14px}#bk2{width:100%;margin-top:8px}#np{width:100%}#ac[hidden]{display:none}
+#de{max-width:720px;margin:auto;padding:0 16px}#de label{display:block;margin-bottom:8px}nav a{padding-inline:14px!important}
+.ro #ren,.ro #bk,.ro #dbtn,.ro #st{display:none}
+dialog label{display:block;margin-bottom:8px}dialog input,dialog select,textarea{width:100%}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.box{max-width:420px;margin:auto;padding:16px}.ro .adm{display:none!important}[hidden]{display:none!important}summary{cursor:pointer;margin:8px 0}
+</style>
+</head>
+<body class="ro">
+<form id="login" class="box" hidden>
+<h1>ديوان آل فستق</h1>
+<label>اسم المستخدم<input id="lu" autocomplete="username" autocapitalize="none" dir="ltr" required></label>
+<label>كلمة السر<input id="lp" type="password" autocomplete="current-password" dir="ltr" required></label>
+<button class="main">دخول</button><p id="lm" role="alert"></p>
+</form>
+<p id="load" class="box">جارٍ التحميل…</p>
+<div id="app" hidden>
+<header><h1 id="title"></h1><p id="st" role="status"></p><button id="out">خروج</button> <button id="pw">تغيير كلمة السر</button></header>
+<nav class="bar"><a href="#tree" id="ta">الشجرة</a><a href="#search" id="sa">البحث</a><a href="#diwan" id="da">ديوان آل فستق</a><a href="#me" id="ma">بياناتي</a><a href="#users" id="ua" class="adm">الحسابات</a></nav>
+<section id="tp"><div class="bar adm"><button id="ren">تغيير اسم العائلة</button><button id="bk">نسخة احتياطية</button></div><div id="wrap"><div id="tree"></div></div></section>
+<section id="sp" hidden><div class="bar"><input id="q" placeholder="ابحث بالاسم" aria-label="ابحث بالاسم"><span id="cnt" style="width:100%"></span></div><div id="res"></div></section>
+<section id="dp" hidden><div id="dv"></div><div id="de" hidden></div><div class="bar adm"><button id="dbtn" class="main">تعديل</button></div></section>
+<section id="mp" hidden class="box"><h2 id="mn"></h2><div id="mf"></div><button id="ms" class="main">حفظ بياناتي</button><p id="mmsg" role="status"></p></section>
+<section id="up" hidden class="box">
+<h2>إنشاء حساب</h2>
+<label>ابحث عن الشخص<input id="uq"></label><label><select id="us" size="6" style="height:auto" aria-label="الشخص"></select></label>
+<label>اسم المستخدم (حروف إنجليزية وأرقام)<input id="un" dir="ltr" autocapitalize="none" autocomplete="off"></label>
+<label>كلمة السر (8 خانات على الأقل)<input id="uw" dir="ltr" autocomplete="off"></label>
+<button id="uc" class="main">إنشاء الحساب</button><p id="um" role="status"></p><h2>الحسابات</h2><div id="ul"></div>
+</section>
+</div>
+<dialog id="d"><h2 id="dt" style="margin-top:0"></h2>
+<div id="ed"><label>الاسم<input id="n"></label><label>الجنس<select id="g"><option value="m">ذكر</option><option value="f">أنثى</option></select></label>
+<label><input type="checkbox" id="dead" style="width:auto"> متوفى</label><label>سنة الوفاة<input id="dy" inputmode="numeric"></label>
+<details><summary>معلومات الشخص</summary><div id="pf"></div></details></div>
+<div id="mv" hidden><label>الوالد الجديد<input id="mq" placeholder="اكتب الاسم"></label><select id="np" size="6" style="height:auto" aria-label="الوالد الجديد"></select>
+<div class="acts"><button id="go">نقل</button><button id="rt">تحريك لليمين</button><button id="lt">تحريك لليسار</button></div></div>
+<p id="mm" role="status"></p>
+<div class="acts"><button class="main" id="save">حفظ</button><button id="mvb">تغيير المكان</button><button id="anc">إضافة والد (جدّ أعلى)</button><button id="add">إضافة ابن / ابنة</button><button id="del">حذف</button><button id="x">إغلاق</button></div></dialog>
+<dialog id="v"><h2 id="vn" style="margin-top:0"></h2><div id="vb"></div><button id="vx">إغلاق</button></dialog>
+<dialog id="b"><p>انسخ النص للاحتفاظ به. ولإدخال بيانات، الصق النص أو اختر الملف ثم «استعادة».</p><input type="file" id="bf" accept=".json,.txt"><textarea id="t" rows="8" dir="ltr"></textarea><div class="acts"><button class="main" id="ld">استعادة</button><button id="bx">إغلاق</button></div></dialog>
+<script type="module">
+const V='https://www.gstatic.com/firebasejs/13.5.1/';
+const $=i=>document.getElementById(i);
+let A,F,fb;
+try{const[a,b,c]=await Promise.all(['app','auth','firestore'].map(m=>import(V+'firebase-'+m+'.js')));fb=a;A=b;F=c}
+catch(e){$('load').textContent='تعذّر الاتصال. تأكد من الإنترنت ثم أعد فتح الصفحة.';throw e}
+const config={apiKey:"AIzaSyDEw0jzxiLnXWmadr4X6PUrg2UIdnhGC3c",authDomain:"fustok.firebaseapp.com",projectId:"fustok",storageBucket:"fustok.firebasestorage.app",messagingSenderId:"1005582734470",appId:"1:1005582734470:web:0a28727e332e9494472d07"};
+const app=fb.initializeApp(config),auth=A.getAuth(app),db=F.getFirestore(app);
+const mail=u=>u.trim().toLowerCase()+'@fustok.local',ADMIN=mail('admin');
+const ref=(...p)=>F.doc(db,...p);
+const FIELDS=[['y','سنة الميلاد'],['sp','الزوج / الزوجة'],['job','المهنة'],['home','مكان الإقامة'],['tel','رقم الهاتف'],['bio','معلومات أخرى']];
+let data,profiles={},users=[],admin=false,me=null,stops=[],cur,parent,fresh,up,mark,editing=false;
+const shown=new Set();
+const newId=()=>crypto.randomUUID().slice(0,12);
+const P=(name,g='m')=>({id:newId(),name,g,dead:false,dy:'',kids:[]});
+function el(t,text,cls){const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+const norm=t=>t.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+function all(){const out=[];const w=(x,line)=>{out.push({x,line});x.kids.forEach(k=>w(k,[x,...line]))};if(data)w(data.root,[]);return out}
+const full=o=>[o.x,...o.line.slice(0,3)].map(a=>a.name).join(' بن ');
+function fields(box,prefix,val){box.replaceChildren(...FIELDS.map(([k,t])=>{const l=el('label',t),i=el(k==='bio'?'textarea':'input');i.id=prefix+k;i.value=val?.[k]||'';l.append(i);return l}))}
+const read=prefix=>Object.fromEntries(FIELDS.map(([k])=>[k,$(prefix+k).value.trim()]));
+const fail=e=>{$('st').textContent=e?.code==='permission-denied'?'لا تملك صلاحية هذا الإجراء.':'تعذّر الحفظ. حاول مرة أخرى.'};
+const saveTree=()=>F.setDoc(ref('meta','tree'),{json:JSON.stringify(data)}).then(()=>$('st').textContent='تم الحفظ',fail);
+
+function node(p,depth){
+ const li=el('li'),row=el('div','','row'),top=3+(data.up||0),open_=shown.has(p.id)||depth<top;
+ const b=el('button',p.name,'p'+(p.g==='f'?' f':'')+(p.dead?' dead':'')+(p.id===mark?' hit':''));
+ if(p.dead)b.setAttribute('aria-label',p.name+'، متوفى');
+ b.onclick=()=>{if(admin)edit(p,all().find(o=>o.x===p).line[0]||null,false)};
+ row.append(b);
+ if(p.kids.length&&depth>=top){const t=el('button',open_?'−':'+','t');t.onclick=()=>{shown.has(p.id)?shown.delete(p.id):shown.add(p.id);mark=p.id;render();focusMark()};row.append(t)}
+ li.append(row);
+ if(p.kids.length&&open_){const u=el('ul');p.kids.forEach(k=>u.append(node(k,depth+1)));li.append(u)}
+ return li;
+}
+const focusMark=()=>($('tree').querySelector('.hit')||$('tree').querySelector('.p'))?.scrollIntoView({block:'nearest',inline:'center'});
+function render(){
+ if(!data)return;
+ $('title').textContent=data.title;
+ const u=el('ul');u.append(node(data.root,0));$('tree').replaceChildren(u);
+ if(!$('sp').hidden)results();if(!$('dp').hidden&&!editing)diwan();
+}
+function results(){
+ const q=norm($('q').value),out=q?all().filter(o=>norm(o.x.name).includes(q)):[];
+ $('cnt').textContent=!q?'':out.length?out.length+' نتيجة'+(out.length>50?'، تظهر أول 50':''):'لا توجد نتائج';
+ $('res').replaceChildren(...out.slice(0,50).map(o=>{
+  const c=el('div','','res'),a=el('div','','acts'),i=el('button','التفاصيل'),go=el('button','عرض في الشجرة','main');
+  i.onclick=()=>view(o);
+  go.onclick=()=>{o.line.forEach(p=>shown.add(p.id));mark=o.x.id;location.hash='tree';show('tree');render();focusMark()};
+  a.append(go,i);c.append(el('b',o.x.name),el('div',o.line.slice(0,4).map(p=>p.name).join(' ← ')),a);return c;
+ }));
+}
+function view({x,line}){
+ const sib=line[0]?line[0].kids.filter(k=>k!==x):[],names=(a,g)=>a.filter(k=>k.g===g).map(k=>k.name).join('، '),p=profiles[x.id]||{};
+ const rows=[['النسب',line.map(a=>a.name).join(' ← ')],['الحالة',x.dead?'متوفى':''],['سنة الوفاة',x.dy],...FIELDS.map(([k,t])=>[t,p[k]]),['الأبناء الذكور',names(x.kids,'m')],['البنات',names(x.kids,'f')],['الإخوة',names(sib,'m')],['الأخوات',names(sib,'f')]];
+ $('vn').textContent=x.name;
+ $('vb').replaceChildren(...rows.filter(r=>r[1]).map(([k,v])=>{const e=el('p');e.style.whiteSpace='pre-wrap';e.append(el('b',k+': '),v);return e}));
+ $('v').showModal();
+}
+$('q').oninput=results;
+$('vx').onclick=()=>$('v').close();
+
+function edit(p,par,isNew,isUp=false){
+ cur=p;parent=par;fresh=isNew;up=isUp;
+ $('dt').textContent=isNew?'إضافة شخص':p.name;$('n').value=p.name;$('g').value=p.g;$('dead').checked=p.dead;$('dy').value=p.dy||'';
+ fields($('pf'),'f_',profiles[p.id]);
+ $('ed').hidden=false;$('mv').hidden=true;$('mm').textContent='';$('save').hidden=false;
+ $('mvb').hidden=isNew||!par;$('anc').hidden=isNew||!!par;$('add').hidden=isNew;
+ $('del').hidden=isNew||(!par&&!(data.up&&p.kids.length===1));$('del').textContent='حذف';
+ if(!$('d').open)$('d').showModal();
+}
+$('save').onclick=async()=>{
+ const name=$('n').value.trim();if(!name){$('n').focus();return}
+ Object.assign(cur,{name,g:$('g').value,dy:$('dy').value.trim(),dead:$('dead').checked||!!$('dy').value.trim()});
+ const info=read('f_'),id=cur.id;
+ if(up){cur.kids=[data.root];data.root=cur;data.up=(data.up||0)+1}else if(fresh)parent.kids.push(cur);
+ $('d').close();render();
+ await saveTree();
+ if(Object.values(info).some(Boolean)||profiles[id])await F.setDoc(ref('profiles',id),info).catch(fail);
+};
+$('add').onclick=()=>edit(P(''),cur,true);
+$('anc').onclick=()=>edit(P(''),null,true,true);
+$('del').onclick=()=>{
+ if($('del').textContent==='حذف'){$('del').textContent=parent?'تأكيد الحذف مع الأبناء':'تأكيد حذف هذا الجد';return}
+ if(parent)parent.kids.splice(parent.kids.indexOf(cur),1);else{data.root=cur.kids[0];data.up--}
+ $('d').close();render();saveTree();
+};
+$('x').onclick=()=>$('d').close();
+function targets(){
+ const q=norm($('mq').value),inside=new Set();const w=x=>{inside.add(x);x.kids.forEach(w)};w(cur);
+ const list=q?all().filter(o=>!inside.has(o.x)&&o.x!==parent&&norm(o.x.name).includes(q)).slice(0,60):[];
+ $('np').replaceChildren(...list.map(o=>{const e=el('option',full(o));e.value=o.x.id;return e}));
+}
+$('mvb').onclick=()=>{$('ed').hidden=true;$('mv').hidden=false;$('save').hidden=$('mvb').hidden=$('anc').hidden=$('add').hidden=$('del').hidden=true;$('mq').value='';targets()};
+$('mq').oninput=targets;
+const moved=()=>{all().find(o=>o.x===cur).line.forEach(p=>shown.add(p.id));mark=cur.id;render();focusMark();saveTree()};
+$('go').onclick=()=>{const t=all().find(o=>o.x.id===$('np').value);if(!t)return;parent.kids.splice(parent.kids.indexOf(cur),1);t.x.kids.push(cur);parent=t.x;$('d').close();moved()};
+const shift=s=>{const a=parent.kids,i=a.indexOf(cur),j=i+s;if(j<0||j>=a.length){$('mm').textContent='هو في طرف الإخوة.';return}[a[i],a[j]]=[a[j],a[i]];$('mm').textContent='تم تغيير الترتيب.';moved()};
+$('rt').onclick=()=>shift(-1);$('lt').onclick=()=>shift(1);
+
+const DW=[['about','عن الديوان'],['place','العنوان'],['times','أوقات الاستقبال'],['news','الأخبار والمناسبات'],['contact','للتواصل']];
+function diwan(){
+ const d=data?.diwan||{},rows=DW.filter(([k])=>d[k]).map(([k,t])=>{const c=el('div','','res'),v=el('div',d[k]);v.style.whiteSpace='pre-wrap';c.append(el('b',t),v);return c});
+ $('dv').replaceChildren(...(rows.length?rows:[el('p','لم تُضف معلومات الديوان بعد.','res')]));
+}
+$('dbtn').onclick=()=>{
+ if(!editing)$('de').replaceChildren(...DW.map(([k,t])=>{const l=el('label',t),a=el('textarea');a.id='dw_'+k;a.value=data.diwan?.[k]||'';l.append(a);return l}));
+ else{data.diwan=Object.fromEntries(DW.map(([k])=>[k,$('dw_'+k).value.trim()]));saveTree();diwan()}
+ editing=!editing;$('de').hidden=!editing;$('dv').hidden=editing;$('dbtn').textContent=editing?'حفظ':'تعديل';
+};
+
+function mine(){
+ const o=me&&all().find(a=>a.x.id===me.pid);
+ $('mn').textContent=o?full(o):admin?'أنت المشرف. تعدّل بيانات أي شخص من صفحة الشجرة.':'حسابك غير مربوط بشخص. راجع المشرف.';
+ $('ms').hidden=!o;fields($('mf'),'m_',o&&profiles[me.pid]);$('mf').hidden=!o;
+}
+$('ms').onclick=()=>F.setDoc(ref('profiles',me.pid),read('m_')).then(()=>$('mmsg').textContent='تم حفظ بياناتك.',e=>{fail(e);$('mmsg').textContent='لم يتم الحفظ.'});
+
+function people(){
+ const q=norm($('uq').value),list=q?all().filter(o=>norm(o.x.name).includes(q)).slice(0,60):[];
+ $('us').replaceChildren(...list.map(o=>{const e=el('option',full(o));e.value=o.x.id;return e}));
+}
+$('uq').oninput=people;
+function accounts(){
+ const list=all();
+ $('ul').replaceChildren(...users.map(u=>{const c=el('div','','res'),o=list.find(a=>a.x.id===u.pid),b=el('button','إلغاء الدخول');
+  b.onclick=()=>{if(b.textContent==='إلغاء الدخول'){b.textContent='تأكيد الإلغاء';return}F.deleteDoc(ref('users',u.uid)).catch(fail)};
+  c.append(el('b',u.username),el('div',o?full(o):'شخص محذوف من الشجرة'),b);return c}));
+}
+$('uc').onclick=async()=>{
+ const u=$('un').value.trim().toLowerCase(),w=$('uw').value,pid=$('us').value,say=m=>$('um').textContent=m;
+ if(!pid)return say('اختر الشخص من القائمة.');
+ if(!/^[a-z0-9._-]{3,30}$/.test(u)||u==='admin')return say('اسم المستخدم: 3 خانات على الأقل، بحروف إنجليزية وأرقام دون مسافات.');
+ if(w.length<8)return say('كلمة السر قصيرة.');
+ $('uc').disabled=true;
+ const second=fb.initializeApp(config,'maker'+Date.now()),a2=A.initializeAuth(second,{persistence:A.inMemoryPersistence});
+ try{
+  const c=await A.createUserWithEmailAndPassword(a2,mail(u),w);
+  await F.setDoc(ref('users',c.user.uid),{username:u,pid});
+  say('تم إنشاء الحساب: '+u);$('un').value=$('uw').value='';
+ }catch(e){say(e.code==='auth/email-already-in-use'?'اسم المستخدم مستعمل من قبل. اختر غيره.':'تعذّر إنشاء الحساب.')}
+ finally{await fb.deleteApp(second);$('uc').disabled=false}
+};
+
+$('ren').onclick=()=>{const i=el('input');i.value=data.title;$('title').replaceChildren(i);i.focus();i.onblur=()=>{data.title=i.value.trim()||data.title;render();saveTree()}};
+$('bk').onclick=()=>{
+ let out='';
+ if(data){const w=x=>({...x,...profiles[x.id],kids:x.kids.map(w)});out=JSON.stringify({...data,root:w(data.root)})}
+ $('t').value=out;$('b').showModal();
+};
+$('bf').onchange=async()=>{const f=$('bf').files[0];if(f)$('t').value=await f.text()};
+$('bx').onclick=()=>$('b').close();
+$('ld').onclick=async()=>{
+ let s;const infos=[];
+ try{
+  s=JSON.parse($('t').value);
+  const w=x=>{if(typeof x.name!=='string'||!Array.isArray(x.kids))throw 0;const id=x.id||newId(),info=Object.fromEntries(FIELDS.map(([k])=>[k,x[k]||'']));if(Object.values(info).some(Boolean))infos.push([id,info]);return{id,name:x.name,g:x.g==='f'?'f':'m',dead:!!x.dead,dy:x.dy||'',kids:x.kids.map(w)}};
+  s={title:s.title||'شجرة العائلة',up:s.up||0,diwan:s.diwan||{},root:w(s.root)};
+ }catch(e){$('st').textContent='';alert('النص غير صالح.');return}
+ data=s;$('b').close();render();await saveTree();
+ for(const[id,info]of infos)await F.setDoc(ref('profiles',id),info).catch(fail);
+};
+
+function show(v){
+ if(!['tree','search','diwan','me','users'].includes(v)||(v==='users'&&!admin))v='tree';
+ for(const[s,a,n]of[['tp','ta','tree'],['sp','sa','search'],['dp','da','diwan'],['mp','ma','me'],['up','ua','users']]){$(s).hidden=v!==n;$(a).classList.toggle('on',v===n)}
+ if(v==='tree')focusMark();if(v==='search')results();if(v==='diwan')diwan();if(v==='me')mine();if(v==='users')accounts();
+}
+window.onhashchange=()=>show(location.hash.slice(1));
+
+$('login').onsubmit=async e=>{e.preventDefault();$('lm').textContent='';
+ try{await A.signInWithEmailAndPassword(auth,mail($('lu').value),$('lp').value);$('lp').value=''}
+ catch(err){$('lm').textContent=err.code==='auth/network-request-failed'?'لا يوجد اتصال.':'اسم المستخدم أو كلمة السر غير صحيحة.'}};
+$('out').onclick=()=>A.signOut(auth).then(()=>location.reload());
+$('pw').onclick=async()=>{const w=prompt('كلمة السر الجديدة (8 خانات على الأقل)');if(!w)return;if(w.length<8)return alert('كلمة السر قصيرة.');
+ try{await A.updatePassword(auth.currentUser,w);alert('تم تغيير كلمة السر.')}catch(e){alert('سجّل الخروج ثم ادخل من جديد وأعد المحاولة.')}};
+
+A.onAuthStateChanged(auth,async user=>{
+ stops.forEach(s=>s());stops=[];$('load').hidden=true;$('login').hidden=!!user;$('app').hidden=true;
+ if(!user)return;
+ admin=user.email===ADMIN;
+ try{
+  me=admin?null:(await F.getDoc(ref('users',user.uid))).data();
+  if(!admin&&!me){await A.signOut(auth);$('lm').textContent='هذا الحساب موقوف.';return}
+ }catch(e){$('login').hidden=false;$('lm').textContent='تعذّر الدخول. راجع المشرف.';return}
+ $('app').hidden=false;document.body.classList.toggle('ro',!admin);
+ const lost=()=>$('st').textContent='تعذّرت قراءة البيانات.';
+ stops.push(F.onSnapshot(ref('meta','tree'),s=>{
+  if(s.exists()){data=JSON.parse(s.data().json);render();if(location.hash==='#me'&&!$('mf').contains(document.activeElement))mine()}
+  else{$('st').textContent=admin?'لا توجد بيانات بعد. اضغط «نسخة احتياطية» واختر ملف البيانات ثم «استعادة».':'لا توجد بيانات بعد.'}
+ },lost));
+ stops.push(F.onSnapshot(F.collection(db,'profiles'),s=>{profiles={};s.forEach(d=>profiles[d.id]=d.data());if(!$('mp').hidden&&!$('mf').contains(document.activeElement))mine()},lost));
+ if(admin)stops.push(F.onSnapshot(F.collection(db,'users'),s=>{users=s.docs.map(d=>({uid:d.id,...d.data()}));accounts()},lost));
+ show(location.hash.slice(1));
+});
+</script>
+</body>
+</html>
